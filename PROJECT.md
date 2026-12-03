@@ -33,7 +33,7 @@ sitemap.xml robots.txt llms.txt site.webmanifest   SEO / PWA metadata
 Every page loads the same three scripts at the end of `<body>`, in order:
 `data.js` → `i18n.js` → `app.js`. Each `<link>`/`<script>` carries a `?v=N`
 cache-buster — **bump `v` on every page when you edit CSS or JS** (currently
-`v=12`).
+`v=18`).
 
 ## Architecture
 
@@ -46,7 +46,11 @@ Bike fields that drive the UI: `availability` (`in-stock` | `import` |
 `out-of-stock`) picks the badge and filter; `stock` (unit count) turns the
 badge into "4 en stock" on cards and in the modal; `featured` puts the bike in
 the home "In stock now" grid (bikes.html always shows everything); `sort`
-feeds the top-speed/range/power sort; `source` must link the official
+feeds the top-speed/range/power sort; `price` (optional, USD) shows a
+"Valor de mercado" line on the card and modal; `img: null` renders a logo
+placeholder until a photo is added. Every card and modal has a pre-order
+button that opens WhatsApp with a deposit of $500 (`category: "mini"`) or
+$1,000 (everything else), from `deposit()` in `app.js`; `source` must link the official
 manufacturer page the specs came from. The hero "models in stock" number is
 counted from this array at runtime.
 

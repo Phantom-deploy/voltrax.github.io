@@ -4,6 +4,8 @@
    Nothing here is invented. Where a manufacturer does not publish a figure,
    the value is "—" and marked "confirm with Voltrax".
    stock    = units on the floor (shown on cards/modal when in stock)
+   price    = reference market price in USD (US dealer retail), optional
+   img      = null when no photo yet; the card shows a placeholder
    featured = shown in the home "In stock now" grid (bikes.html shows all)
    ========================================================================== */
 window.VOLTRAX = window.VOLTRAX || {};
@@ -119,6 +121,138 @@ window.VOLTRAX.bikes = [
       { k: L.load,      v: "220 lb (100 kg)" },
     ],
     source: { label: "sur-ronusa.us.com", url: "https://sur-ronusa.us.com/product/surron-ultra-bee-hp/" },
+  },
+
+  /* --------------------------------------------- Sur-Ron Ultra Bee HP 2026 */
+  {
+    id: "surron-ultra-bee-hp-2026",
+    brand: "Sur-Ron",
+    name: "Ultra Bee HP 2026",
+    category: "offroad",
+    availability: "import",
+    featured: false,
+    price: 6499,
+    tagline: T("The 2026 Ultra Bee HP: 24.5 kW in Turbo and 520 Nm at the rear wheel.",
+               "La Ultra Bee HP 2026: 24,5 kW en Turbo y 520 Nm en la rueda trasera."),
+    img: "surron-ultrabee-black",
+    imgAlt: T("Sur-Ron Ultra Bee HP electric off-road motorcycle in Carbon Black",
+              "Motocicleta eléctrica Sur-Ron Ultra Bee HP todoterreno en Carbon Black"),
+    sort: { top: 59, range: 71.5, power: 24.5 },
+    highlights: [
+      { k: L.topspeed,  v: "59 mph" },
+      { k: L.range,     v: "71.5 mi" },
+      { k: L.peakpower, v: "24.5 kW" },
+      { k: L.torque,    v: "520 Nm" },
+    ],
+    blurb: T(
+      "For 2026 Sur-Ron raised the Ultra Bee HP to 24.5 kW in Turbo mode (21.5 kW in Sport) and 520 Nm at the rear wheel, on the same 74V, 60Ah pack and forged aluminum frame. It reaches 31 mph in 1.84 seconds and 50 mph in 3.7. We bring it in by special order.",
+      "Para 2026 Sur-Ron subió la Ultra Bee HP a 24,5 kW en modo Turbo (21,5 kW en Sport) y 520 Nm en la rueda trasera, con la misma batería de 74V y 60Ah y el chasis de aluminio forjado. Llega a 50 km/h en 1,84 segundos y a 80 km/h en 3,7. La traemos por pedido especial."),
+    specs: [
+      { k: L.power,     v: T("21.5 kW (Sport) / 24.5 kW peak (Turbo)", "21,5 kW (Sport) / 24,5 kW pico (Turbo)") },
+      { k: L.torque,    v: T("520 Nm at the rear wheel", "520 Nm en la rueda trasera") },
+      { k: L.battery,   v: T("74V · 60Ah lithium-ion (4.4 kWh)", "74V · 60Ah iones de litio (4,4 kWh)") },
+      { k: L.topspeed,  v: "59 mph (95 km/h)" },
+      { k: L.range,     v: T("Up to 71.5 mi (115 km) at 31 mph", "Hasta 115 km (71,5 mi) a 50 km/h") },
+      { k: L.accel,     v: T("1.84 s (0–31 mph) · 3.7 s (0–50 mph)", "1,84 s (0–50 km/h) · 3,7 s (0–80 km/h)") },
+      { k: L.charge,    v: T("2.5 hours (20–80%, 1,000 W charger)", "2,5 horas (20–80%, cargador de 1.000 W)") },
+      { k: L.susp,      v: T("240 mm fork travel · 85 mm rear shock travel", "240 mm de recorrido de horquilla · 85 mm de recorrido del amortiguador trasero") },
+      { k: L.brakes,    v: T("4-piston hydraulic disc", "Disco hidráulico de 4 pistones") },
+      { k: L.wheels,    v: T('19" front (80/100-19) · 18" rear (100/90-18)', '19" delante (80/100-19) · 18" detrás (100/90-18)') },
+      { k: L.wheelbase, v: "1,380 mm (54.3 in)" },
+      { k: L.clearance, v: "315 mm (12.4 in)" },
+      { k: L.seat,      v: "910 mm (35.8 in)" },
+      { k: L.weight,    v: T("88.5 kg (195 lb) curb", "88,5 kg (195 lb) en orden de marcha") },
+      { k: L.load,      v: "100 kg (220 lb)" },
+    ],
+    source: { label: "sur-ron.co.uk", url: "https://sur-ron.co.uk/ultra-bee-hp-x-24-5kw-my26/" },
+  },
+
+  /* --------------------------------------------- Sur-Ron Light Bee X 2026 */
+  {
+    id: "surron-light-bee-x-2026",
+    brand: "Sur-Ron",
+    name: "Light Bee X 2026",
+    category: "offroad",
+    availability: "import",
+    featured: false,
+    price: 4499,
+    tagline: T("New 72V pack, 10 kW peak and a 10-second battery swap.",
+               "Nueva batería de 72V, 10 kW pico y cambio de batería en 10 segundos."),
+    img: null,
+    imgAlt: T("Sur-Ron Light Bee X 2026 electric off-road motorcycle",
+              "Moto eléctrica todoterreno Sur-Ron Light Bee X 2026"),
+    sort: { top: 50, range: 46.6, power: 10 },
+    highlights: [
+      { k: L.topspeed,  v: "50 mph" },
+      { k: L.range,     v: "46.6 mi" },
+      { k: L.peakpower, v: "10 kW" },
+      { k: L.battery,   v: "72V · 35Ah" },
+    ],
+    blurb: T(
+      "The 2026 Light Bee X moves to a 72V, 35Ah quick-swap pack and lifts peak power to 10 kW, with 295 Nm at the wheel. It still weighs 59 kg ready to ride, so it stays the light, easy trail bike the Light Bee is known for, now with more pull out of corners.",
+      "La Light Bee X 2026 pasa a una batería de 72V y 35Ah de cambio rápido y sube la potencia pico a 10 kW, con 295 Nm en la rueda. Sigue pesando 59 kg lista para rodar, así que mantiene el carácter ligero y fácil de la Light Bee, ahora con más empuje a la salida de las curvas."),
+    specs: [
+      { k: L.power,     v: T("10 kW peak", "10 kW pico") },
+      { k: L.torque,    v: T("295 Nm at the wheel", "295 Nm en la rueda") },
+      { k: L.battery,   v: T("72V · 35Ah quick-swap lithium (2.5 kWh)", "72V · 35Ah litio de cambio rápido (2,5 kWh)") },
+      { k: L.topspeed,  v: "50 mph (80 km/h)" },
+      { k: L.range,     v: T("Up to 46.6 mi (75 km) at 25 mph", "Hasta 75 km (46,6 mi) a 40 km/h") },
+      { k: L.accel,     v: T("2.5 s (0–31 mph)", "2,5 s (0–50 km/h)") },
+      { k: L.charge,    v: T("2.15 hours (20–80%)", "2,15 horas (20–80%)") },
+      { k: L.susp,      v: T("200 mm fork travel · Intersect TR multi-link rear, 85 mm shock travel", "200 mm de recorrido de horquilla · trasera multibrazo Intersect TR, 85 mm de recorrido del amortiguador") },
+      { k: L.brakes,    v: T("4-piston hydraulic disc", "Disco hidráulico de 4 pistones") },
+      { k: L.wheels,    v: T('19" front (70/100-19) · 18" rear (3.00-18)', '19" delante (70/100-19) · 18" detrás (3.00-18)') },
+      { k: L.wheelbase, v: "1,255 mm (49.4 in)" },
+      { k: L.clearance, v: "270 mm (10.6 in)" },
+      { k: L.seat,      v: "830 mm (32.7 in)" },
+      { k: L.weight,    v: T("59 kg (130 lb) curb", "59 kg (130 lb) en orden de marcha") },
+      { k: L.load,      v: "100 kg (220 lb)" },
+    ],
+    source: { label: "sur-ron.co.uk", url: "https://sur-ron.co.uk/light-bee-x-na/" },
+  },
+
+  /* --------------------------------------------- Sur-Ron Light Bee X 2025 */
+  {
+    id: "surron-light-bee-x-2025",
+    brand: "Sur-Ron",
+    name: "Light Bee X 2025",
+    category: "offroad",
+    availability: "import",
+    featured: false,
+    price: 4399,
+    tagline: T("The 60V, 40Ah Light Bee X with 8 kW peak.",
+               "La Light Bee X de 60V y 40Ah con 8 kW pico."),
+    img: null,
+    imgAlt: T("Sur-Ron Light Bee X 2025 electric off-road motorcycle",
+              "Moto eléctrica todoterreno Sur-Ron Light Bee X 2025"),
+    sort: { top: 46.6, range: 46.6, power: 8 },
+    highlights: [
+      { k: L.topspeed,  v: "46.6 mph" },
+      { k: L.range,     v: "46.6 mi" },
+      { k: L.peakpower, v: "8 kW" },
+      { k: L.battery,   v: "60V · 40Ah" },
+    ],
+    blurb: T(
+      "The 2025 Light Bee X runs a 60V, 40Ah removable pack and an 8 kW peak motor, on the forged frame and Intersect TR multi-link rear end. At 57 kg ready to ride it is the lightest full-size Sur-Ron, and the platform most aftermarket parts are made for.",
+      "La Light Bee X 2025 usa una batería extraíble de 60V y 40Ah y un motor de 8 kW pico, sobre el chasis forjado y la trasera multibrazo Intersect TR. Con 57 kg lista para rodar es la Sur-Ron de tamaño completo más ligera, y la base para la que se hacen más repuestos y mejoras."),
+    specs: [
+      { k: L.power,     v: T("8 kW peak", "8 kW pico") },
+      { k: L.torque,    v: T("266 Nm (196 ft-lb) at the wheel", "266 Nm (196 ft-lb) en la rueda") },
+      { k: L.battery,   v: T("60V · 40Ah removable lithium (21700 cells)", "60V · 40Ah litio extraíble (celdas 21700)") },
+      { k: L.topspeed,  v: "46.6 mph (75 km/h)" },
+      { k: L.range,     v: T("Up to 46.6 mi (75 km) at 25 mph", "Hasta 75 km (46,6 mi) a 40 km/h") },
+      { k: L.accel,     v: T("2.7 s (0–31 mph)", "2,7 s (0–50 km/h)") },
+      { k: L.charge,    v: T("2 hours (20–80%)", "2 horas (20–80%)") },
+      { k: L.susp,      v: T("Inverted hydraulic fork, 200 mm travel · Intersect TR multi-link rear, 210 mm wheel travel", "Horquilla hidráulica invertida, 200 mm de recorrido · trasera multibrazo Intersect TR, 210 mm de recorrido de rueda") },
+      { k: L.brakes,    v: T("4-piston hydraulic disc", "Disco hidráulico de 4 pistones") },
+      { k: L.wheels,    v: T('19" front (70/100-19) · 18" rear (3.00-18)', '19" delante (70/100-19) · 18" detrás (3.00-18)') },
+      { k: L.wheelbase, v: "1,255 mm (49.4 in)" },
+      { k: L.clearance, v: "270 mm (10.6 in)" },
+      { k: L.seat,      v: "830 mm (32.7 in)" },
+      { k: L.weight,    v: T("57 kg (125.6 lb) curb", "57 kg (125,6 lb) en orden de marcha") },
+      { k: L.load,      v: "100 kg (220 lb)" },
+    ],
+    source: { label: "sur-ron.co.uk", url: "https://sur-ron.co.uk/?p=3" },
   },
 
   /* --------------------------------------------------- E Ride Pro SS 3.0 */

@@ -146,6 +146,33 @@
     return i18n.t(key).replace("{n}", bike.stock);
   }
 
+  /* "$4,499" — prices and deposits are USD */
+  function money(n) {
+    return "$" + Number(n).toLocaleString("en-US");
+  }
+
+  /* pre-order deposit: $500 on minis, $1,000 on every full-size bike */
+  function deposit(bike) {
+    return bike.category === "mini" ? 500 : 1000;
+  }
+
+  function preorderMsg(bike) {
+    var amt = money(deposit(bike));
+    return i18n.lang === "es"
+      ? "Hola Voltrax, quiero pre-ordenar la " + bike.brand + " " + bike.name + " con el depósito de " + amt + ". ¿Cuáles son los siguientes pasos?"
+      : "Hi Voltrax, I'd like to pre-order the " + bike.brand + " " + bike.name + " with the " + amt + " deposit. What are the next steps?";
+  }
+
+  function preorderBtn(bike, cls) {
+    return '<a class="btn btn--preorder ' + cls + '" href="' + waLink(preorderMsg(bike)) + '" target="_blank" rel="noopener">' +
+      i18n.t("preorder.cta").replace("{amt}", money(deposit(bike))) + "</a>";
+  }
+
+  function priceHTML(bike) {
+    if (!bike.price) return "";
+    return '<p class="bike-card__price"><span>' + i18n.t("price.market") + "</span> " + money(bike.price) + " USD</p>";
+  }
+
   /* availability badge — in-stock | import | out-of-stock */
   function availBadge(bike) {
     var availability = bike.availability;
@@ -167,22 +194,28 @@
     card.innerHTML =
       '<div class="bike-card__stage">' +
         '<div class="bike-card__badges">' + badge + "</div>" +
-        '<img class="bike-card__img" ' + (eager ? 'loading="eager"' + (eager === 1 ? ' fetchpriority="high"' : "") : 'loading="lazy"') +
-          ' decoding="async" width="800" height="516" ' +
-          'src="' + IMG + "bikes/" + bike.img + '@800.webp"' +
-          ' srcset="' + IMG + "bikes/" + bike.img + "@500.webp 500w, " + IMG + "bikes/" + bike.img + '@800.webp 800w"' +
-          ' sizes="(max-width: 420px) 92vw, (max-width: 900px) 46vw, 30vw"' +
-          ' alt="' + pick(bike.imgAlt) + '">' +
+        (bike.img
+          ? '<img class="bike-card__img" ' + (eager ? 'loading="eager"' + (eager === 1 ? ' fetchpriority="high"' : "") : 'loading="lazy"') +
+            ' decoding="async" width="800" height="516" ' +
+            'src="' + IMG + "bikes/" + bike.img + '@800.webp"' +
+            ' srcset="' + IMG + "bikes/" + bike.img + "@500.webp 500w, " + IMG + "bikes/" + bike.img + '@800.webp 800w"' +
+            ' sizes="(max-width: 420px) 92vw, (max-width: 900px) 46vw, 30vw"' +
+            ' alt="' + pick(bike.imgAlt) + '">'
+          : '<div class="bike-card__ph" role="img" aria-label="' + pick(bike.imgAlt) + '">' +
+            '<img src="' + IMG + 'brand/logo@192.webp" width="88" height="88" alt="" loading="lazy" decoding="async">' +
+            "<span>" + i18n.t("bike.photoSoon") + "</span></div>") +
       "</div>" +
       '<div class="bike-card__body">' +
         '<div class="bike-card__title"><h3>' + bike.brand + " " + bike.name + "</h3></div>" +
         '<p class="bike-card__tag">' + pick(bike.tagline) + "</p>" +
+        priceHTML(bike) +
         '<div class="bike-card__spec">' + bike.highlights.map(highlightHTML).join("") + "</div>" +
         '<div class="bike-card__foot">' +
           '<button class="btn btn--dark btn--sm" data-specs="' + bike.id + '">' + i18n.t("cta.viewSpecs") + "</button>" +
           '<a class="btn btn--primary btn--sm" href="' + waLink(bikeMsg(bike)) + '" target="_blank" rel="noopener">' +
             (bike.availability === "out-of-stock" ? i18n.t("modal.askStock") : i18n.t("cta.inquireBike")) + "</a>" +
         "</div>" +
+        preorderBtn(bike, "btn--sm bike-card__preorder") +
       "</div>";
     return card;
   }
@@ -343,10 +376,18 @@
     buildModal();
     var m = document.getElementById("bikeModal");
     var img = document.getElementById("modalImg");
-    var base = IMG + "bikes/" + bike.img;
-    img.sizes = "(max-width: 900px) 94vw, 500px";
-    img.srcset = base + "@500.webp 500w, " + base + "@800.webp 800w, " + base + ".webp 1400w";
-    img.src = base + "@800.webp";
+    if (bike.img) {
+      var base = IMG + "bikes/" + bike.img;
+      img.classList.remove("is-ph");
+      img.sizes = "(max-width: 900px) 94vw, 500px";
+      img.srcset = base + "@500.webp 500w, " + base + "@800.webp 800w, " + base + ".webp 1400w";
+      img.src = base + "@800.webp";
+    } else {
+      img.classList.add("is-ph");
+      img.removeAttribute("srcset");
+      img.removeAttribute("sizes");
+      img.src = IMG + "brand/logo@192.webp";
+    }
     img.alt = pick(bike.imgAlt);
 
     var badge = bike.availability === "in-stock"
@@ -376,6 +417,15 @@
       '<h3 class="eyebrow" style="margin:22px 0 10px">' + i18n.t("modal.specs") + "</h3>" +
       '<table class="spec-table"><tbody>' + rows + "</tbody></table>" +
       '<p class="form-note" style="margin:14px 0 20px">' + i18n.t("modal.source") + ' <a class="link-arrow" style="font-weight:600" href="' + bike.source.url + '" target="_blank" rel="noopener">' + bike.source.label + "</a></p>" +
+      (bike.price
+        ? '<div class="modal-price"><span class="eyebrow">' + i18n.t("price.market") + "</span><strong>" + money(bike.price) + " USD</strong>" +
+          '<p class="form-note">' + i18n.t("price.note") + "</p></div>"
+        : "") +
+      '<div class="preorder-box">' +
+        "<div><strong>" + i18n.t("preorder.title") + "</strong>" +
+        '<p class="form-note">' + i18n.t("preorder.note") + "</p></div>" +
+        preorderBtn(bike, "") +
+      "</div>" +
       '<div class="btn-row">' +
         '<a class="btn btn--primary" href="' + waLink(bikeMsg(bike)) + '" target="_blank" rel="noopener">' + ICON.wa + i18n.t("cta.inquireBike") + "</a>" +
         '<a class="btn btn--ghost" href="' + mailLink("Voltrax EV — " + bike.brand + " " + bike.name, bikeMsg(bike)) + '">' + i18n.t("cta.emailInstead") + "</a>" +
@@ -454,6 +504,7 @@
     var m = document.getElementById("bikeModal");
     var img = document.getElementById("modalImg");
     var shots = partImages(p);
+    img.classList.remove("is-ph");
     img.removeAttribute("srcset");
     img.removeAttribute("sizes");
     img.src = shots[0].full;
