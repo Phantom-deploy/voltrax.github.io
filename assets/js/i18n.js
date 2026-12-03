@@ -35,7 +35,7 @@ window.VOLTRAX.i18n = {
   "onboard.light":   { en: "Light", es: "Claro" },
   "onboard.dark":    { en: "Dark", es: "Oscuro" },
   "onboard.continue":{ en: "Continue", es: "Continuar" },
-  "onboard.discount":{ en: "WhatsApp us rn for a discount", es: "Escríbenos por WhatsApp y pide tu descuento" },
+  "onboard.discount":{ en: "Message us on WhatsApp for a discount", es: "Escríbenos por WhatsApp y pide tu descuento" },
   "theme.toggle":    { en: "Toggle light / dark mode", es: "Cambiar modo claro / oscuro" },
 
   /* ---- quick section nav (below the hero) ---- */
@@ -156,7 +156,7 @@ window.VOLTRAX.i18n = {
   "form.errName":    { en: "Tell us your name so we know who's writing.", es: "Escribe tu nombre para saber quién nos escribe." },
   "form.errContact": { en: "Add a phone number or email so we can reply.", es: "Agrega un teléfono o correo para poder responderte." },
   "form.errContactFormat": { en: "That doesn't look like a phone number or email. Check it and try again.", es: "Eso no parece un teléfono ni un correo. Revísalo e inténtalo de nuevo." },
-  "form.msgPlaceholder": { en: "Tell us what you're looking for...", es: "Cuéntanos qué estás buscando..." },
+  "form.msgPlaceholder": { en: "What are you looking for", es: "Qué estás buscando" },
   "form.privacy":    { en: "Your message opens in WhatsApp or your email app. We never post your details anywhere.",
                        es: "Tu mensaje se abre en WhatsApp o en tu app de correo. Nunca publicamos tus datos en ningún lugar." },
 

@@ -33,7 +33,7 @@ sitemap.xml robots.txt llms.txt site.webmanifest   SEO / PWA metadata
 Every page loads the same three scripts at the end of `<body>`, in order:
 `data.js` → `i18n.js` → `app.js`. Each `<link>`/`<script>` carries a `?v=N`
 cache-buster — **bump `v` on every page when you edit CSS or JS** (currently
-`v=18`).
+`v=19`).
 
 ## Architecture
 
