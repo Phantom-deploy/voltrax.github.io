@@ -218,9 +218,9 @@ window.VOLTRAX.bikes = [
     featured: false,
     tagline: T("The 60V, 40Ah Light Bee X with 8 kW peak.",
                "La Light Bee X de 60V y 40Ah con 8 kW pico."),
-    img: "surron-light-bee-x-2025",
-    imgAlt: T("Sur-Ron Light Bee X 2025 electric off-road motorcycle in black with yellow graphics, three-quarter view",
-              "Moto eléctrica todoterreno Sur-Ron Light Bee X 2025 en negro con gráficos amarillos, vista de tres cuartos"),
+    img: "surron-light-bee-x-2026",  // same body as the 2026; no official 2025 side-profile shot exists
+    imgAlt: T("Sur-Ron Light Bee X electric off-road motorcycle in black with yellow graphics, side profile",
+              "Moto eléctrica todoterreno Sur-Ron Light Bee X en negro con gráficos amarillos, perfil lateral"),
     sort: { top: 46.6, range: 46.6, power: 8 },
     highlights: [
       { k: L.topspeed,  v: "46.6 mph" },
