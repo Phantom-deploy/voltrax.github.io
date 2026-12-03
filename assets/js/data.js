@@ -4,7 +4,6 @@
    Nothing here is invented. Where a manufacturer does not publish a figure,
    the value is "—" and marked "confirm with Voltrax".
    stock    = units on the floor (shown on cards/modal when in stock)
-   price    = reference market price in USD (US dealer retail), optional
    img      = null when no photo yet; the card shows a placeholder
    featured = shown in the home "In stock now" grid (bikes.html shows all)
    ========================================================================== */
@@ -131,7 +130,6 @@ window.VOLTRAX.bikes = [
     category: "offroad",
     availability: "import",
     featured: false,
-    price: 6499,
     tagline: T("The 2026 Ultra Bee HP: 24.5 kW in Turbo and 520 Nm at the rear wheel.",
                "La Ultra Bee HP 2026: 24,5 kW en Turbo y 520 Nm en la rueda trasera."),
     img: "surron-ultrabee-black",
@@ -175,12 +173,11 @@ window.VOLTRAX.bikes = [
     category: "offroad",
     availability: "import",
     featured: false,
-    price: 4499,
     tagline: T("New 72V pack, 10 kW peak and a 10-second battery swap.",
                "Nueva batería de 72V, 10 kW pico y cambio de batería en 10 segundos."),
-    img: null,
-    imgAlt: T("Sur-Ron Light Bee X 2026 electric off-road motorcycle",
-              "Moto eléctrica todoterreno Sur-Ron Light Bee X 2026"),
+    img: "surron-light-bee-x-2026",
+    imgAlt: T("Sur-Ron Light Bee X 2026 electric off-road motorcycle in black with yellow graphics, side profile",
+              "Moto eléctrica todoterreno Sur-Ron Light Bee X 2026 en negro con gráficos amarillos, perfil lateral"),
     sort: { top: 50, range: 46.6, power: 10 },
     highlights: [
       { k: L.topspeed,  v: "50 mph" },
@@ -219,12 +216,11 @@ window.VOLTRAX.bikes = [
     category: "offroad",
     availability: "import",
     featured: false,
-    price: 4399,
     tagline: T("The 60V, 40Ah Light Bee X with 8 kW peak.",
                "La Light Bee X de 60V y 40Ah con 8 kW pico."),
-    img: null,
-    imgAlt: T("Sur-Ron Light Bee X 2025 electric off-road motorcycle",
-              "Moto eléctrica todoterreno Sur-Ron Light Bee X 2025"),
+    img: "surron-light-bee-x-2025",
+    imgAlt: T("Sur-Ron Light Bee X 2025 electric off-road motorcycle in black with yellow graphics, three-quarter view",
+              "Moto eléctrica todoterreno Sur-Ron Light Bee X 2025 en negro con gráficos amarillos, vista de tres cuartos"),
     sort: { top: 46.6, range: 46.6, power: 8 },
     highlights: [
       { k: L.topspeed,  v: "46.6 mph" },

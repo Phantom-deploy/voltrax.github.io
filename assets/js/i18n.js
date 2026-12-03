@@ -207,10 +207,7 @@ window.VOLTRAX.i18n = {
   "modal.photo":     { en: "Photo", es: "Foto" },
   "modal.close":     { en: "Close", es: "Cerrar" },
 
-  /* ---- price + pre-order ---- */
-  "price.market":    { en: "Market value", es: "Valor de mercado" },
-  "price.note":      { en: "US dealer reference price. Ask us for the price delivered in Panama.",
-                       es: "Precio de referencia de concesionarios en EE. UU. Pregúntanos el precio puesto en Panamá." },
+  /* ---- pre-order ---- */
   "preorder.cta":    { en: "Pre-order for {amt}", es: "Pre-ordena por {amt}" },
   "preorder.title":  { en: "Pre-order your bike", es: "Pre-ordena tu moto" },
   "preorder.note":   { en: "Hold it with a deposit: $500 for minis, $1,000 for full-size bikes. We confirm the rest on WhatsApp.",

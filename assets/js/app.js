@@ -146,7 +146,7 @@
     return i18n.t(key).replace("{n}", bike.stock);
   }
 
-  /* "$4,499" — prices and deposits are USD */
+  /* "$1,000" — deposits are USD */
   function money(n) {
     return "$" + Number(n).toLocaleString("en-US");
   }
@@ -166,11 +166,6 @@
   function preorderBtn(bike, cls) {
     return '<a class="btn btn--preorder ' + cls + '" href="' + waLink(preorderMsg(bike)) + '" target="_blank" rel="noopener">' +
       i18n.t("preorder.cta").replace("{amt}", money(deposit(bike))) + "</a>";
-  }
-
-  function priceHTML(bike) {
-    if (!bike.price) return "";
-    return '<p class="bike-card__price"><span>' + i18n.t("price.market") + "</span> " + money(bike.price) + " USD</p>";
   }
 
   /* availability badge — in-stock | import | out-of-stock */
@@ -208,7 +203,6 @@
       '<div class="bike-card__body">' +
         '<div class="bike-card__title"><h3>' + bike.brand + " " + bike.name + "</h3></div>" +
         '<p class="bike-card__tag">' + pick(bike.tagline) + "</p>" +
-        priceHTML(bike) +
         '<div class="bike-card__spec">' + bike.highlights.map(highlightHTML).join("") + "</div>" +
         '<div class="bike-card__foot">' +
           '<button class="btn btn--dark btn--sm" data-specs="' + bike.id + '">' + i18n.t("cta.viewSpecs") + "</button>" +
@@ -417,10 +411,6 @@
       '<h3 class="eyebrow" style="margin:22px 0 10px">' + i18n.t("modal.specs") + "</h3>" +
       '<table class="spec-table"><tbody>' + rows + "</tbody></table>" +
       '<p class="form-note" style="margin:14px 0 20px">' + i18n.t("modal.source") + ' <a class="link-arrow" style="font-weight:600" href="' + bike.source.url + '" target="_blank" rel="noopener">' + bike.source.label + "</a></p>" +
-      (bike.price
-        ? '<div class="modal-price"><span class="eyebrow">' + i18n.t("price.market") + "</span><strong>" + money(bike.price) + " USD</strong>" +
-          '<p class="form-note">' + i18n.t("price.note") + "</p></div>"
-        : "") +
       '<div class="preorder-box">' +
         "<div><strong>" + i18n.t("preorder.title") + "</strong>" +
         '<p class="form-note">' + i18n.t("preorder.note") + "</p></div>" +
